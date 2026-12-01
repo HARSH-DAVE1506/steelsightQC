@@ -1,0 +1,70 @@
+{
+ "source": "synthetic steel textures (pipeline verification only)",
+ "machine": "x86-64 development host, CPU",
+ "version": 1,
+ "imgsz": 320,
+ "date": "2026-12-01",
+ "counts": {
+  "train": 197,
+  "val": 34,
+  "test": 24
+ },
+ "splits": {
+  "val": {
+   "map50": 0.9174210278170675,
+   "map5095": 0.6686087926594897,
+   "precision": 0.8495071904154924,
+   "recall": 0.8867258642059825,
+   "per_class": {
+    "inclusion": {
+     "precision": 0.9287658779315661,
+     "recall": 1.0,
+     "ap50": 1.0
+    },
+    "patches": {
+     "precision": 0.9647234650208591,
+     "recall": 1.0,
+     "ap50": 1.0
+    },
+    "pitted_surface": {
+     "precision": 0.8837109663122924,
+     "recall": 1.0,
+     "ap50": 1.0
+    },
+    "scratches": {
+     "precision": 0.6208284523972519,
+     "recall": 0.5469034568239299,
+     "ap50": 0.6696841112682699
+    }
+   }
+  },
+  "test": {
+   "map50": 0.9858557284299857,
+   "map5095": 0.742341466289486,
+   "precision": 0.9464420985437059,
+   "recall": 0.95,
+   "per_class": {
+    "inclusion": {
+     "precision": 0.9837504714488865,
+     "recall": 1.0,
+     "ap50": 1.0
+    },
+    "patches": {
+     "precision": 0.9693515683649494,
+     "recall": 1.0,
+     "ap50": 1.0
+    },
+    "pitted_surface": {
+     "precision": 0.9563471062884127,
+     "recall": 1.0,
+     "ap50": 1.0
+    },
+    "scratches": {
+     "precision": 0.8763192480725751,
+     "recall": 0.8,
+     "ap50": 0.9434229137199429
+    }
+   }
+  }
+ }
+}

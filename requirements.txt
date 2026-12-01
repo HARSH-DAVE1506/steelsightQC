@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-multipart
+pyyaml
+numpy
+opencv-python-headless
+onnxruntime

@@ -1,0 +1,43 @@
+{
+ "kind": "dev",
+ "date": "2026-12-01 15:50",
+ "device": "Development host (x86_64, not a Raspberry Pi)",
+ "arch": "x86_64",
+ "cores": 2,
+ "ram_total_mb": 8023,
+ "python": "3.13.18",
+ "onnxruntime": "1.29.0",
+ "model": {
+  "imgsz": 640,
+  "onnx_mb": 12.2
+ },
+ "detector_rss_mb": 165,
+ "detector_rss_added_mb": 89,
+ "thread_sweep": [
+  {
+   "threads": 1,
+   "p50": 68.0,
+   "p95": 81.4,
+   "fps": 14.1,
+   "cores_busy": 0.99,
+   "temp_start": null,
+   "temp_end": null
+  },
+  {
+   "threads": 2,
+   "p50": 43.2,
+   "p95": 60.3,
+   "fps": 21.4,
+   "cores_busy": 1.98,
+   "temp_start": null,
+   "temp_end": null
+  }
+ ],
+ "stages_ms_p50": {
+  "preprocess": 4.0,
+  "inference": 38.3,
+  "postprocess": 0.3
+ },
+ "throttled": null,
+ "arm_clock": null
+}

@@ -1,0 +1,13 @@
+# sudo cp scripts/steelsight.service /etc/systemd/system/ ; edit User and paths ; sudo systemctl enable --now steelsight
+[Unit]
+Description=SteelSight QC
+After=multi-user.target
+[Service]
+User=pi
+WorkingDirectory=/home/pi/steelsight
+ExecStart=/home/pi/steelsight/.venv/bin/python run.py
+Restart=always
+RestartSec=3
+Environment=YOLO_OFFLINE=True
+[Install]
+WantedBy=multi-user.target

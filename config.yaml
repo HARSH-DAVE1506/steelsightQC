@@ -1,0 +1,58 @@
+server: {host: 127.0.0.1, port: 8000}     # use 0.0.0.0 only on a trusted factory LAN
+line: {station: "Line 1 - Strip Surface", operator: "Operator"}
+camera:
+  source: auto            # auto | picamera2 | usb | folder
+  usb_index: 0
+  folder: data/replay     # images replayed in a loop (demo / bench test)
+  width: 1280
+  height: 960
+detector:
+  model: models/active.onnx
+  imgsz: 640              # must match the exported model (the model's own size wins)
+  conf: 0.25
+  iou: 0.45
+  threads: 3              # keep 1 Pi core free for UI + camera
+trigger:
+  settle_frames: 4        # auto mode: still frames needed before a part is judged
+  motion_threshold: 6.0
+calibration:
+  px_per_mm: 0            # 0 = not calibrated; measure with a ruler at working distance
+quality:
+  review_below_conf: 0.45 # uncertain detections are held for the operator
+  consecutive_reject_alert: 3
+  reject_rate_alert: 0.20 # over the last 20 parts
+# Demonstration limits. Replace with your factory's approved criteria.
+# area = defect box area as % of image. Below "rework" = acceptable. From "rework": rework if reworkable, else reject. From "reject": reject.
+classes:
+  crazing:         {color: "#e8a33d", rework: 0.0, reject: 12.0, reworkable: true}
+  inclusion:       {color: "#ef5b5b", rework: 0.0, reject: 2.0,  reworkable: false}
+  patches:         {color: "#b07cff", rework: 1.0, reject: 15.0, reworkable: true}
+  pitted_surface:  {color: "#4ea8ff", rework: 0.5, reject: 10.0, reworkable: true}
+  rolled-in_scale: {color: "#33c2a4", rework: 0.5, reject: 8.0,  reworkable: true}
+  scratches:       {color: "#f27ac0", rework: 0.5, reject: 6.0,  reworkable: true}
+training:
+  enabled: true
+  days: [sun]             # mon..sun
+  start: "23:00"
+  end: "05:00"
+  epochs: 40
+  imgsz: 640
+  batch: 4
+  freeze: 10              # freeze backbone: far cheaper fine-tuning on a CPU
+  min_new_images: 20
+  max_temp_c: 80
+  min_free_ram_mb: 1500
+  base_weights: models/base.pt
+  max_recall_drop: 0.05
+  first_model_min_map50: 0.30
+  idle_minutes: 30        # no part for this long = line idle
+llama:
+  binary: executorch/llama_main
+  model: executorch/llama3_2.pte
+  tokenizer: executorch/tokenizer.model
+  seq_len: 1536           # total tokens: prompt + answer
+  temperature: 0.0
+  timeout_s: 180
+  extra_args: []
+dataset:
+  split: {train: 70, val: 20, test: 10}   # applies to newly added images

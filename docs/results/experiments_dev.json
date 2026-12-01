@@ -1,0 +1,38 @@
+{
+ "params_m": 3.01,
+ "sizes": [
+  {
+   "imgsz": 320,
+   "p50": 11.9,
+   "p95": 15.3,
+   "rss_mb": 130
+  },
+  {
+   "imgsz": 416,
+   "p50": 21.0,
+   "p95": 28.3,
+   "rss_mb": 140
+  },
+  {
+   "imgsz": 640,
+   "p50": 52.0,
+   "p95": 65.6,
+   "rss_mb": 178
+  }
+ ],
+ "runtimes": [
+  {
+   "name": "PyTorch (Ultralytics predict)",
+   "p50": 63.7,
+   "p95": 70.6,
+   "rss_mb": 779
+  },
+  {
+   "name": "ONNX Runtime + project decoder",
+   "p50": 48.2,
+   "p95": 64.2,
+   "rss_mb": 178
+  }
+ ],
+ "gflops_640": 8.2
+}

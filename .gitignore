@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local application data and generated artifacts
+data/
+models/
+executorch/
+logs/
+*.log
+
+# Environment and editor settings
+.env
+.env.*
+.vscode/
+.idea/
+
+# Operating-system files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SteelSight QC</title><link rel="stylesheet" href="app.css"></head><body>
+<header class="shell">
+  <div class="brand"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h12v4H5v8H1zM19 19H7v-4h8V7h4z"/></svg>SteelSight</div>
+  <nav><a href="#inspect">Inspection</a><a href="#dataset">Labelling</a><a href="#training">Training</a><a href="#reports">Reports</a><a href="#knowledge">SOP advisor</a><a href="#system">System</a></nav>
+  <div class="status"><span id="station"></span><span id="chips"></span></div>
+</header>
+<main id="view"></main>
+<div id="toast" role="status"></div>
+<div id="modal"></div>
+<script src="app.js"></script><script src="label.js"></script><script src="pages.js"></script><script>boot()</script>
+</body></html>
